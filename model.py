@@ -77,8 +77,14 @@ def q_learning_update(q_table, state, action, reward, next_state, done, alpha, g
     q_table[state][action] += alpha * (target - q_table[state][action])
     return q_table[state][action]
 
-# Step 11 - interaction_step (not yet solved)
-# TODO: implement
+# Step 11 - interaction_step
+def interaction_step(env, q_table, state, epsilon, alpha, gamma, rng):
+    # TODO: select epsilon-greedy action, step env, apply Q-learning update, return (next_state, reward, done)
+    action = epsilon_greedy_action(q_table, state, epsilon, env.action_space, rng)
+    next_state, reward, terminated, truncated, info = env.step(action)
+    reward = float(reward)
+    q_learning_update(q_table, state, action, reward, next_state, terminated | truncated, alpha, gamma)
+    return (next_state, reward, truncated | terminated)
 
 # Step 12 - run_training_episode (not yet solved)
 # TODO: implement
