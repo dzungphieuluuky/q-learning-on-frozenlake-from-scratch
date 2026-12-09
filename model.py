@@ -86,8 +86,19 @@ def interaction_step(env, q_table, state, epsilon, alpha, gamma, rng):
     q_learning_update(q_table, state, action, reward, next_state, terminated | truncated, alpha, gamma)
     return (next_state, reward, truncated | terminated)
 
-# Step 12 - run_training_episode (not yet solved)
-# TODO: implement
+# Step 12 - run_training_episode
+def run_training_episode(env, q_table, epsilon, alpha, gamma, rng, max_steps=200):
+    # TODO: reset env, then repeatedly call interaction_step until done or max_steps, returning total reward.
+    done = False
+    total_reward = 0
+    state = env.reset()[0]
+    for i in range(max_steps):
+        if done:
+            return total_reward
+        next_state, reward, done = interaction_step(env, q_table, state, epsilon, alpha, gamma, rng)
+        total_reward += reward
+        state = next_state
+    return total_reward
 
 # Step 13 - train_q_learning (not yet solved)
 # TODO: implement
