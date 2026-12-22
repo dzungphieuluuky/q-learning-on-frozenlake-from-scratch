@@ -81,8 +81,9 @@ def interaction_step(env, q_table, state, epsilon, alpha, gamma, rng):
     action = epsilon_greedy_action(q_table, state, epsilon, env.action_space, rng)
     next_state, reward, terminated, truncated, info = env.step(action)
     reward = float(reward)
-    q_learning_update(q_table, state, action, reward, next_state, terminated | truncated, alpha, gamma)
-    return (next_state, reward, truncated | terminated)
+    q_learning_update(q_table, state, action, reward, next_state, terminated, alpha, gamma)
+    done = bool(terminated | truncated)
+    return (next_state, reward, done)
 
 # Step 12 - run_training_episode
 def run_training_episode(env, q_table, epsilon, alpha, gamma, rng, max_steps=200):
