@@ -140,6 +140,14 @@ def run_greedy_episode(env, policy, seed=None, max_steps=200):
         state = next_state
     return False
 
-# Step 16 - evaluate_success_rate (not yet solved)
-# TODO: implement
+# Step 16 - evaluate_success_rate
+def evaluate_success_rate(env, policy, num_episodes, seed=0, max_steps=200):
+    # TODO: run num_episodes greedy rollouts and return the fraction that reached the goal.
+    current_seed = seed
+    total_wins = 0
+    for ep in range(num_episodes):
+        current_seed += 1
+        win = run_greedy_episode(env, policy, current_seed, max_steps)
+        total_wins += win
+    return total_wins / num_episodes
 
