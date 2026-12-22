@@ -49,10 +49,9 @@ def epsilon_greedy_action(q_table, state, epsilon, action_space, rng):
     # TODO: with prob epsilon explore via action_space, else pick a max-Q action (random among ties)
     if should_explore(epsilon, rng):
         return sample_random_action(action_space)
-    else:
-        if np.sum(q_table[state]) == 0:
-            return sample_random_action(action_space)
-        return int(np.argmax(q_table[state]))
+    row = q_table[state]
+    best_actions = np.flatnonzero(row == np.max(row))
+    return int(rng.choice(best_actions))
 
 # Step 7 - decay_epsilon
 def decay_epsilon(epsilon, decay_rate, min_epsilon):
