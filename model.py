@@ -107,12 +107,12 @@ def train_q_learning(env, num_episodes, alpha=0.8, gamma=0.95, epsilon_start=1.0
     num_states = env.observation_space.n
     num_actions = env.action_space.n
     q_table = init_q_table(num_states, num_actions)
+    rng = np.random.default_rng(seed)
+    state, _ = env.reset(seed=seed)
+    env.action_space.seed(seed)
     current_epsilon = epsilon_start
     returns = []
     for ep in range(num_episodes):
-        rng = np.random.default_rng(seed)
-        state, _ = env.reset(seed=seed)
-        env.action_space.seed(seed)
         current_epsilon = decay_epsilon(current_epsilon, epsilon_decay, epsilon_min)
         episode_rewards = run_training_episode(env, q_table, current_epsilon, alpha, gamma, rng, max_steps)
         returns.append(episode_rewards)
