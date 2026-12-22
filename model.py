@@ -39,8 +39,7 @@ def sample_random_action(action_space):
 def should_explore(epsilon, rng):
     """Return True with probability epsilon using the provided numpy Generator."""
     # TODO: draw a uniform sample from rng and compare it to epsilon
-    choice = rng.random()
-    return bool(choice <= epsilon)
+    return bool(rng.random() < epsilon)
 
 # Step 6 - epsilon_greedy_action
 import numpy as np
@@ -100,8 +99,24 @@ def run_training_episode(env, q_table, epsilon, alpha, gamma, rng, max_steps=200
         state = next_state
     return total_reward
 
-# Step 13 - train_q_learning (not yet solved)
-# TODO: implement
+# Step 13 - train_q_learning
+import numpy as np
+
+def train_q_learning(env, num_episodes, alpha=0.8, gamma=0.95, epsilon_start=1.0, epsilon_min=0.01, epsilon_decay=0.99, seed=0, max_steps=200):
+    # TODO: train a Q-learning agent for num_episodes; return (q_table, returns)
+    num_states = env.observation_space.n
+    num_actions = env.action_space.n
+    q_table = init_q_table(num_states, num_actions)
+    current_epsilon = epsilon_start
+    returns = []
+    for ep in range(num_episodes):
+        rng = np.random.default_rng(seed)
+        state, _ = env.reset(seed=seed)
+        env.action_space.seed(seed)
+        current_epsilon = decay_epsilon(current_epsilon, epsilon_decay, epsilon_min)
+        episode_rewards = run_training_episode(env, q_table, current_epsilon, alpha, gamma, rng, max_steps)
+        returns.append(episode_rewards)
+    return q_table, returns
 
 # Step 14 - extract_greedy_policy (not yet solved)
 # TODO: implement
